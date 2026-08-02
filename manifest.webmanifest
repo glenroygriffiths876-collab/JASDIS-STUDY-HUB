@@ -1,0 +1,42 @@
+{
+  "id": "./",
+  "name": "JASDIS Study Hub",
+  "short_name": "JASDIS",
+  "description": "CI/SDIS study and continuing education resource for JASDIS members, CI/SDIS trainees and other healthcare providers.",
+  "start_url": "./index.html?source=pwa-v211",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "background_color": "#ffffff",
+  "theme_color": "#0c2a52",
+  "orientation": "any",
+  "prefer_related_applications": false,
+  "categories": [
+    "education",
+    "medical"
+  ],
+  "icons": [
+    {
+      "src": "jasdis-app-icon-192-v211.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "jasdis-app-icon-512-v211.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "jasdis-app-maskable-512-v211.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
