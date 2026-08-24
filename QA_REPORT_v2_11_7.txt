@@ -1,0 +1,56 @@
+JASDIS STUDY HUB v2.11.7 — PROGRESS & PRACTICE EXAM QA REPORT
+
+Purpose
+This update addresses learner reports that module progress appeared not to move and that practice-exam work disappeared after leaving/re-entering the Hub.
+
+Changes made
+- Practice examination answers now autosave immediately on the device.
+- Exact randomized practice questions, shuffled answer choices and selected answers are retained for unfinished attempts.
+- Dashboard Resume Learning button changes to Resume Practice Exam when an unfinished attempt exists.
+- Unfinished exams restore after re-entry.
+- The five most recent submitted practice examinations are stored locally and can be reviewed.
+- Module progress now reflects learning activity instead of remaining at a fixed partial value until Mark Module Complete is clicked.
+- Mark Module Complete remains the final confirmation used for certificate module eligibility.
+- Practice work is additionally flushed when the page moves to the background/pagehide.
+- Existing saved v2.11.6 learner state is migrated without requiring reset.
+- Service-worker cache version advanced to jasdis-study-hub-v2-11-7.
+
+Module progress model (before final completion)
+- Module opened: 15%
+- Flashcards used: +20%
+- Interactive module quiz submitted: +35%
+- Personal note saved: +10%
+- Read Aloud used: +10%
+- Manual Mark Module Complete: 100%
+The overall dashboard progress is the average learning progress across all 12 modules. Certificate eligibility still uses modules explicitly marked complete.
+
+Functional QA completed
+PASS — HTML inline JavaScript syntax check (Node.js).
+PASS — 12 module cards render.
+PASS — active revised bank reports 806 scorable items.
+PASS — version 2.11.7 detected.
+PASS — opening a module changes module progress from 0 to 15% and dashboard progress moves.
+PASS — opening/using flashcards changes the module progress to 35%.
+PASS — 20-question practice examination starts normally.
+PASS — three selected answers autosave as 3/20.
+PASS — fresh app session restores the same 20 randomized questions and the same three selected answers.
+PASS — dashboard Resume button identifies the unfinished exam and resumes it.
+PASS — submitted attempt is retained in Recent Practice Examinations.
+PASS — submitted attempt remains available after a fresh app session and can be reopened for review.
+PASS — legacy v2.11.6-style saved learner state loads without errors and retains completed modules and scores.
+PASS — Read Aloud controls, mobile reader controls, Gallery, Algorithms, Certificates, Donate and Report an Issue elements remain present.
+PASS — zero uncaught JavaScript errors during the Chromium functional test.
+PASS — service-worker JavaScript syntax and cache name verified.
+
+Content integrity checks
+Course data SHA-256 unchanged: True
+  v2.11.6: d9ff6fc65698b26a9b4a0b84468bfd4a0735772fd602ec0f6b46e80ce404c865
+  v2.11.7: d9ff6fc65698b26a9b4a0b84468bfd4a0735772fd602ec0f6b46e80ce404c865
+Practice question-bank SHA-256 unchanged: True
+  v2.11.6: 671ae5d96d38cb82ce3516eb8657fa37e69626ccd140936ecbb93803dfbdb8df
+  v2.11.7: 671ae5d96d38cb82ce3516eb8657fa37e69626ccd140936ecbb93803dfbdb8df
+Practice bank item marker count: 806
+Official STI algorithm definitions retained: 15
+
+Important storage note
+Progress is saved in the browser/app's local storage on that device. Normal closing and reopening now retains unfinished and completed practice work. Clearing site data, browser storage, or app data can still erase local progress.
