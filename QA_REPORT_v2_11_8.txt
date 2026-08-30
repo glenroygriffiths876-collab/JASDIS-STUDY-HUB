@@ -1,0 +1,78 @@
+JASDIS STUDY HUB v2.11.8 - GIA INTEGRATION QA REPORT
+
+SCOPE
+- Surgical replacement of external Chatbase assistant with local Gia source-grounded assistant.
+- No intended changes to course modules, revised certification bank, progress/autosave, Read Aloud, gallery, algorithms, certificates, Donate/Support, Report an Issue, PWA/install or navigation.
+
+KNOWLEDGE COVERAGE
+- Embedded manual/source sections: 1,274
+- Precision source-controlled quick references: 22
+- Current Hub modules indexed at runtime: 12 modules
+- Revised certification practice items indexed at runtime: 806 scorable items
+- STI Handbook algorithm records indexed at runtime: 15
+- Manual/source corpus includes:
+  - STI Handbook 2026 (2026)
+  - CI Field Guide 2025 (2025)
+  - PrEP Implementation Guide 2025 (2025)
+  - Paediatric HIV Manual 2021 (2021)
+  - PMTCT Manual 2021 (2021)
+  - TB Manual 2022 (2022)
+  - HIV Clinical Manual 2020 (2020)
+  - HIV Disclosure Protocol 2021 (2021)
+  - TSIS User Guide 2026 (2026)
+  - DHIS2 User Manual 2026 (2026)
+  - Linkage/Retention/Recovery Protocol (2025)
+  - CI/SDIS Training Curriculum 2026
+  - CI/SDIS Self-Study Modules 1-12 Revised 2026
+
+TOKEN / PRIVACY ARCHITECTURE
+- Chatbase embed removed: YES
+- OpenAI/Gemini/other AI API used by Gia: NO
+- Gia core Q&A network requests: NO
+- Core knowledge embedded in index.html: YES
+- Source links may open Drive/manual URLs only when a learner explicitly taps them.
+
+SOURCE CONTROL
+- Current STI Handbook 2026 authority rank 1.
+- CI Field Guide 2025 and current programme guides outrank training/question-bank material.
+- Revised certification bank is rank 7 and cannot outrank current official guidance.
+- Gia refuses low-support queries rather than fabricating policy/treatment/targets/codes.
+- High-risk/common topics use a source-anchored precision layer before broad page retrieval (including Figure 10 TPPA/TRUST logic).
+
+INTEGRITY / REGRESSION
+- courseData SHA256 before: 21d054e3b6d6cae75f1a76be0108560211ffc5c93b625e3c9a8a35494047b56b
+- courseData SHA256 after:  21d054e3b6d6cae75f1a76be0108560211ffc5c93b625e3c9a8a35494047b56b
+- courseData unchanged: True
+- practiceExamData SHA256 before: 68ca58be04be0bea8c8469a3e567df0eada49ecd1ecf7ea829e52e87151c86b9
+- practiceExamData SHA256 after:  68ca58be04be0bea8c8469a3e567df0eada49ecd1ecf7ea829e52e87151c86b9
+- practiceExamData unchanged: True
+- Chatbase URL remaining in HTML: False
+- Gia launcher/drawer/runtime present: True
+
+NOTES
+- Gia is deterministic/local retrieval and extractive synthesis, not a general-purpose LLM.
+- She is designed to answer from the embedded Hub/manual corpus, including exact Bank-number lookup.
+- Patient-specific diagnosis/prescribing remains outside the role of the educational assistant.
+
+ADDITIONAL SURGICAL-CHANGE AUDIT
+- After removing the intentionally inserted Gia CSS/UI/runtime from v2.11.8 and normalising the intended version/footer/Chatbase changes, the remaining HTML is byte-for-byte identical to v2.11.7: True
+- service-worker.js differs from v2.11.7 only by the cache version string v2-11-7 -> v2-11-8: True
+- Gia runtime JavaScript passes Node syntax validation (node --check): True
+- Full browser automation could not be executed in this environment because browser navigation is administratively blocked; the build therefore relies on syntax, data-hash, exact-diff and retrieval regression checks rather than claiming an unavailable browser test.
+
+CRITICAL RETRIEVAL REGRESSION CHECKS
+- "What is dual referral?" -> Dual referral precision source: PASS
+- "What happens after a reactive HIV self-test?" -> Reactive HIV self-test / CI Field Guide 2025: PASS
+- "When is TPPA used?" -> Figure 10 TRUST/VDRL/TPPA precision source: PASS
+- "Does a TRUST titre >=1:8 automatically mean TPPA is performed?" -> Figure 10 precision source; answer explicitly says NO: PASS
+- "What is C14?" -> 2026 STI Handbook current coding precision source: PASS
+- "What are Priority A conditions?" -> CI Field Guide 2025 precision source: PASS
+- "How soon should a priority field visit occur?" -> 72-hour CI Field Guide target: PASS
+- "What percentage of locatable contacts should be located and tested?" -> 90% within six weeks: PASS
+- "What is viral suppression?" / "Explain U=U" -> current training precision source: PASS
+- "What is PrEP?" -> PrEP 2025 precision source: PASS
+- "When should PEP be started?" -> PEP 72-hour precision source: PASS
+- "What is treatment for urethral discharge?" -> STI Handbook 2026 Table 4 precision source: PASS
+- "What does BPG 20 days before delivery mean?" -> congenital syphilis 30-day rule: PASS
+- "Explain early latent syphilis one year versus two years" -> coding-vs-clinical staging distinction: PASS
+- "What is OARS?" / "What is teach-back?" / "What is PDSA?" -> current advanced training competency precision sources: PASS
