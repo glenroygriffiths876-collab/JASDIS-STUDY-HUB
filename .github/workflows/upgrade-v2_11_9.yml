@@ -53,6 +53,7 @@ jobs:
 
       - name: Restrict generated changes
         run: |
+          rm -rf scripts/__pycache__
           python - <<'PY'
           import subprocess
           allowed={
