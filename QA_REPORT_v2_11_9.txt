@@ -1,0 +1,39 @@
+JASDIS STUDY HUB v2.11.9 QA REPORT
+
+Base Git blob SHA: 65115ef73250fe96a73fcd050a191751d864a90b
+Updated Git blob SHA: fad9a43cb1f53290659379ff55b06a982c8947b1
+
+CONTROLLED TERMINOLOGY MIGRATION
+- Standalone SDIS references before: 1614
+- Full old role-title references before: 33
+- Standalone SDIS references after, outside protected JASDIS organisation name: 0
+- Full old role-title references after, outside protected JASDIS organisation name: 0
+- DIO references after: 1614
+- Disease Intervention Officer references present: YES
+- JASDIS organisation-name occurrences protected exactly: 8
+
+STRUCTURAL REGRESSION CHECKS
+- Modules: 12 (unchanged)
+- Practice-exam scorable items: 806 (unchanged)
+- STI algorithms: 15 (unchanged)
+- Embedded image payloads: 63; hashes identical: YES
+- Course module IDs/order identical: YES
+- Practice bank IDs/order identical: YES
+- Practice answer keys identical: YES
+- Practice choice counts identical: YES
+- Algorithm figure IDs/order identical: YES
+- Service-worker logic unchanged except cache version: YES
+
+UNIVERSAL GIA CONNECTION
+- Endpoint: https://universal-gia-staging.glenroygriffiths876.workers.dev/v1/jasdis-study-hub
+- Application tenant: jasdis-study-hub
+- Cloud requests send learner question, short recent Gia context, and up to 6 locally retrieved JASDIS evidence passages.
+- Existing local Gia remains automatic fallback on offline/error/timeout/quota failure.
+- No Chatbase connection introduced.
+- No Beginning Concepts, WRHA or Social Protection tenant knowledge is sent by the JASDIS frontend.
+
+LIVE FILES CHANGED
+- index.html
+- service-worker.js
+- manifest.webmanifest
+- New exact text mirror: JASDIS_STUDY_HUB_COMPLETE_CODE_v2_11_9.txt

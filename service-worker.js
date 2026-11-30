@@ -1,4 +1,4 @@
-const CACHE_NAME="jasdis-study-hub-v2-11-8";
+const CACHE_NAME="jasdis-study-hub-v2-11-9";
 const CORE=["./", "./index.html", "./manifest.webmanifest", "./jasdis-app-icon-192-v211.png", "./jasdis-app-icon-512-v211.png", "./jasdis-app-maskable-512-v211.png", "./jasdis-apple-touch-v211.png", "./jasdis-favicon-64-v211.png", "./jasdis-install-logo-v211.png", "./jasdis-official-logo-certificate.png"];
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(CORE)));self.skipWaiting();});
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE_NAME).map(key=>caches.delete(key)))));self.clients.claim();});

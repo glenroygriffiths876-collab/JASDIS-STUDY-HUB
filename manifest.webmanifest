@@ -2,7 +2,7 @@
   "id": "./",
   "name": "JASDIS Study Hub",
   "short_name": "JASDIS",
-  "description": "CI/SDIS study and continuing education resource for JASDIS members, CI/SDIS trainees and other healthcare providers.",
+  "description": "CI/DIO study and continuing education resource for JASDIS members, CI/DIO trainees and other healthcare providers.",
   "start_url": "./index.html?source=pwa-v211",
   "scope": "./",
   "display": "standalone",
