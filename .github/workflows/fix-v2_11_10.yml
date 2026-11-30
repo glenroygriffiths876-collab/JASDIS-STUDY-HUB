@@ -1,0 +1,69 @@
+name: JASDIS v2.11.10 cache and visible-name fix
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/fix-v2_11_10.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate patch script
+        run: python -m py_compile scripts/fix-v2_11_10.py
+      - name: Apply guarded patch
+        run: python scripts/fix-v2_11_10.py
+      - name: Validate JavaScript
+        run: |
+          node --check service-worker.js
+          python - <<'PY'
+          from pathlib import Path
+          import re,subprocess,tempfile
+          html=Path('index.html').read_text('utf-8')
+          scripts=re.findall(r'<script([^>]*)>(.*?)</script>',html,re.I|re.S)
+          checked=0
+          for attrs,code in scripts:
+              if not code.strip() or 'application/ld+json' in attrs.lower(): continue
+              with tempfile.NamedTemporaryFile('w',suffix='.js',encoding='utf-8',delete=False) as f:
+                  f.write(code); name=f.name
+              subprocess.run(['node','--check',name],check=True,capture_output=True,text=True)
+              checked+=1
+          assert checked>0
+          print(f'Validated {checked} inline JavaScript blocks.')
+          PY
+      - name: Restrict generated changes
+        run: |
+          rm -rf scripts/__pycache__
+          python - <<'PY'
+          import subprocess
+          allowed={
+            'index.html','service-worker.js','manifest.webmanifest',
+            'JASDIS_STUDY_HUB_COMPLETE_CODE_v2_11_10.txt','QA_REPORT_v2_11_10.txt'
+          }
+          changed=[]
+          for line in subprocess.check_output(['git','status','--porcelain'],text=True).splitlines():
+              p=line[3:]
+              if ' -> ' in p: p=p.split(' -> ',1)[1]
+              changed.append(p)
+          unexpected=[p for p in changed if p not in allowed]
+          assert not unexpected, f'Unexpected generated changes: {unexpected}'
+          for required in ('index.html','service-worker.js','manifest.webmanifest'):
+              assert required in changed, f'Missing expected change: {required}'
+          print('Approved generated changes:',changed)
+          PY
+      - name: Commit validated fix
+        run: |
+          git config user.name "JASDIS guarded upgrade"
+          git config user.email "jasdis876@gmail.com"
+          git add index.html service-worker.js manifest.webmanifest JASDIS_STUDY_HUB_COMPLETE_CODE_v2_11_10.txt QA_REPORT_v2_11_10.txt
+          git commit -m "Fix JASDIS update cache and visible DIO association wording"
+          git push
