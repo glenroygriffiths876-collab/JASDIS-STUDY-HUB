@@ -1,0 +1,26 @@
+JASDIS STUDY HUB v2.11.10 CACHE/VISIBLE-NAME FIX
+
+VISIBLE TERMINOLOGY
+- Old association title exact occurrences before: 8
+- Old association title exact occurrences after: 0
+- New association title: Jamaica Association of Disease Intervention Officers
+- JASDIS brand/acronym retained.
+
+CACHE FIX
+- Navigation strategy: network-first when online, cached index fallback when offline.
+- New service-worker cache: jasdis-study-hub-v2-11-10
+- Registration URL version bumped to v=21110-cachefix.
+- PWA start URL bumped to ?source=pwa-v21110.
+
+REGRESSION CHECKS
+- Modules: 12 unchanged.
+- Practice-exam scorable items: 806 unchanged.
+- Practice answer keys: unchanged.
+- Practice bank IDs/order: unchanged.
+- Choice counts: unchanged.
+- STI algorithms: 15 unchanged.
+- Embedded images: 63; hashes identical.
+- Universal Gia code preserved.
+
+ROLLBACK
+- Backup branch: backup-v2.11.9-before-cache-and-association-fix
